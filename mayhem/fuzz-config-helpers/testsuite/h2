@@ -1,0 +1,4 @@
+x:
+  __type__: datetime.timedelta
+  seconds: 5
+y: {a: {b: 1}}

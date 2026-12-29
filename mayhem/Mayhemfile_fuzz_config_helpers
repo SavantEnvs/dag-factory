@@ -1,0 +1,9 @@
+project: savantenvs/dag-factory
+target: fuzz-config-helpers
+testsuite:
+  - https://$MAYHEM_DOMAIN/$MAYHEM_PROJECT/$MAYHEM_TARGET/testsuite.tar
+  - file://mayhem/fuzz-config-helpers/testsuite
+cmds:
+  - cmd: /mayhem/fuzz_config_helpers
+    libfuzzer: true
+    timeout: 120

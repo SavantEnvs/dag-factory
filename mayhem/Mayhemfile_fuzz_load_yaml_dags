@@ -1,0 +1,9 @@
+project: savantenvs/dag-factory
+target: fuzz-load-yaml-dags
+testsuite:
+  - https://$MAYHEM_DOMAIN/$MAYHEM_PROJECT/$MAYHEM_TARGET/testsuite.tar
+  - file://mayhem/fuzz-load-yaml-dags/testsuite
+cmds:
+  - cmd: /mayhem/fuzz_load_yaml_dags
+    libfuzzer: true
+    timeout: 120

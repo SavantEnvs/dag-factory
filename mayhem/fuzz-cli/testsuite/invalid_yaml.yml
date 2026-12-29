@@ -1,0 +1,26 @@
+default:
+  default_args:
+    owner: 'default_owner'
+    start_date: 2018-03-01
+  max_active_runs: 1
+  schedule: '0 1 * * *'
+
+example_dag:
+  default_args:
+    owner: 'custom_owner'
+    start_date: 2 days
+  description: 'this is an example dag'
+  schedule: '0 3 * * *'
+  tasks:
+    task_1
+      operator: airflow.operators.bash.BashOperator
+      bash_command: 'echo 1'
+    - task_id: "task_2"
+      operator: airflow.operators.bash.BashOperator
+      bash_command: 'echo 2'
+      dependencies: [task_1]
+    - task_id: "task_3"
+      operator: airflow.operators.bash.BashOperator
+      bash_command: 'echo 3'
+      dependencies: [task_1]
+

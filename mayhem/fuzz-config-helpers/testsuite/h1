@@ -1,0 +1,13 @@
+a:
+  schedule_interval: "@daily"
+  tasks:
+    - operator: airflow.operators.bash.BashOperator
+      expand:
+        x: [1, 2]
+      partial:
+        y: 1
+---DATASETS---
+datasets:
+  - name: a
+    uri: s3://b/a
+  - name: b
